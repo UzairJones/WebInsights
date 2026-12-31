@@ -5,23 +5,22 @@
 A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much
 risk each one is to your privacy.
 
+**[Download](https://github.com/UzairJones/WebInsights/releases/latest)**
+
 ![The page of one website: a high risk, the reasons for it, and what you can do](docs/website.png)
 
 *The website in this picture is made up.*
 
-## Start it
+## Install
 
-You need Windows 10 or 11 (64-bit) and Python 3.11 or newer. So far it has only been tested on Windows 11.
+You need Windows 10 or 11 (64-bit). So far it has only been tested on Windows 11.
 
-```powershell
-git clone https://github.com/UzairJones/WebInsights
-cd WebInsights
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python -m webinsights
-```
+1. Download the file ending in `setup.exe` from the [latest release](https://github.com/UzairJones/WebInsights/releases/latest)
+   and run it. Installed just for you, it doesn't need an administrator password.
+2. Windows may say that it *protected your PC*, because the app isn't signed with a paid certificate. If you downloaded it
+   from that page, choose **More info > Run anyway**.
 
-You can also [build an app](#test-and-build) that runs without Python. It never asks for administrator rights.
+To run it without installing, download the file ending in `windows.zip`, unpack it and start `WebInsights.exe`.
 
 ## What it shows
 
@@ -88,7 +87,19 @@ keep, and says so.
 - *Check on VirusTotal* opens your browser with the name of the website. The window uses Microsoft WebView2, which can make
   connections of its own.
 
-## Test and build
+## Run it from the source
+
+You need Python 3.11 or newer:
+
+```powershell
+git clone https://github.com/UzairJones/WebInsights
+cd WebInsights
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m webinsights
+```
+
+To test and build (the result is in `dist`):
 
 ```powershell
 .venv\Scripts\pip install -r requirements-dev.txt
@@ -96,10 +107,10 @@ keep, and says so.
 powershell -ExecutionPolicy Bypass -File packaging\build.ps1
 ```
 
-The tests use made-up websites on your own computer, and browsers with empty profiles. The result of building is in `dist`. It
-takes Python 3.14 or newer, because the app gets its own copy of Python. An installer is made too if
-[Inno Setup](https://jrsoftware.org/isinfo.php) 6.5.2 or newer is installed. After changing a version in the `requirements`
-files, update `packaging\requirements.lock` with the command at its top.
+The tests use made-up websites on your own computer, and browsers with empty profiles. Building takes Python 3.14 or newer,
+because the app gets its own copy of Python. An installer is made too if [Inno Setup](https://jrsoftware.org/isinfo.php) 6.5.2
+or newer is installed. After changing a version in the `requirements` files, update `packaging\requirements.lock` with the
+command at its top.
 
 ## Licence
 
