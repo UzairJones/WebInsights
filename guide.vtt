@@ -1,0 +1,361 @@
+WEBVTT
+
+00:00.713 --> 00:05.702
+This is WebInsights. It shows what websites look up about you and your computer,
+
+00:05.702 --> 00:10.628
+what they keep in your browsers, and how much risk each one is to your privacy.
+
+00:10.918 --> 00:14.017
+This guide covers all of it, from installing the app to
+
+00:14.017 --> 00:17.115
+seeing what a website does once you accept its cookies.
+
+00:17.407 --> 00:19.854
+The computer in this video is made up,
+
+00:19.854 --> 00:24.105
+and so are its owner and the websites. WebInsights itself is real.
+
+00:25.220 --> 00:28.778
+Download the installer from the WebInsights website, and run it.
+
+00:29.068 --> 00:31.745
+Windows may say that it protected your PC,
+
+00:31.745 --> 00:35.124
+because the app isn’t signed with a paid certificate.
+
+00:35.124 --> 00:39.586
+If the file came from that website, choose More info, then Run anyway.
+
+00:39.866 --> 00:44.213
+The installer then asks who it’s for. If you install it only for yourself,
+
+00:44.213 --> 00:46.621
+you don’t need an administrator password.
+
+00:46.905 --> 00:50.574
+If you’d rather not install anything, get the zip instead.
+
+00:50.574 --> 00:53.674
+Unpack it, and start WebInsights from its folder.
+
+00:53.968 --> 00:56.692
+When it starts, WebInsights reads your browsers.
+
+00:56.692 --> 01:00.948
+It doesn’t change anything in them, and it doesn’t send anything to anyone.
+
+01:02.070 --> 01:04.469
+WebInsights opens on the Websites page.
+
+01:04.469 --> 01:08.098
+It lists the websites that keep something in your browsers.
+
+01:08.384 --> 01:13.680
+But the list isn’t complete yet. Chrome and Edge lock their cookies while they’re open,
+
+01:13.680 --> 01:16.785
+so WebInsights can’t read those. Choose What to do.
+
+01:17.068 --> 01:20.214
+The Browsers page shows every browser on your computer,
+
+01:20.214 --> 01:22.216
+and how much it keeps for websites.
+
+01:22.502 --> 01:26.582
+WebInsights never opens the files with your passwords and your history,
+
+01:26.582 --> 01:28.823
+and it doesn’t read what’s in a cookie.
+
+01:29.116 --> 01:32.416
+If you close Chrome, its cookies are read right away.
+
+01:32.416 --> 01:35.404
+WebInsights can also close it for a few seconds,
+
+01:35.404 --> 01:37.957
+and then your windows and tabs come back.
+
+01:38.246 --> 01:41.003
+Private windows, running downloads and text you
+
+01:41.003 --> 01:44.054
+didn’t send yet don’t. That’s why it asks you twice.
+
+01:44.341 --> 01:47.722
+Chrome is open again, and now its cookies are counted too.
+
+01:48.009 --> 01:51.048
+This line is about the cookies of other companies.
+
+01:51.048 --> 01:55.304
+If they’re allowed, a company can recognise you on different websites.
+
+01:55.304 --> 01:57.797
+It also says where you can turn that off.
+
+01:58.916 --> 02:02.432
+Back on the Websites page, each row is a website you used.
+
+02:02.726 --> 02:05.957
+Risk is only a first guess until a website is checked.
+
+02:05.957 --> 02:07.811
+We’ll do that in the next part.
+
+02:08.099 --> 02:10.557
+Can follow you counts the companies that can
+
+02:10.557 --> 02:13.127
+recognise you here, and on other websites too.
+
+02:13.413 --> 02:16.836
+Cookies are small notes that a website leaves in your browser.
+
+02:16.836 --> 02:18.327
+This is how many there are.
+
+02:18.835 --> 02:22.139
+The buttons above the list choose which websites you see.
+
+02:22.139 --> 02:23.820
+Never opened is worth a look.
+
+02:24.110 --> 02:25.823
+You didn’t go to these yourself.
+
+02:25.823 --> 02:29.570
+They came along with other websites, and left cookies in your browser.
+
+02:29.865 --> 02:32.600
+You can also search for a website or a company,
+
+02:32.600 --> 02:35.161
+sort the list, and save it as a spreadsheet.
+
+02:36.384 --> 02:38.922
+To find out what a website really does,
+
+02:38.922 --> 02:43.283
+WebInsights has to open it. Choose Check the ten ones you use most.
+
+02:43.568 --> 02:46.854
+It opens each website in a clean browser of its own,
+
+02:46.854 --> 02:50.267
+two at a time, sees what it does, and closes it again.
+
+02:50.553 --> 02:53.537
+Nothing is clicked. And your own browser stays out of it,
+
+02:53.537 --> 02:55.421
+with your accounts and your cookies.
+
+02:55.703 --> 02:59.817
+While it works, you see how many other websites and lookups it has found so far.
+
+03:00.102 --> 03:02.179
+Ten websites take about two minutes.
+
+03:02.179 --> 03:04.890
+Here it goes faster, because these are made up.
+
+03:05.173 --> 03:10.267
+Every website then gets its risk. Below twenty is low, and from fifty is high.
+
+03:10.867 --> 03:14.791
+You can check any other website too. Type its address, and choose Check.
+
+03:16.250 --> 03:19.473
+That way, you know what a website does before you sign up there.
+
+03:21.257 --> 03:25.383
+This newspaper gets a low risk. We’ll come back to it in part six.
+
+03:26.619 --> 03:30.891
+The Websites page now shows the risk of every website that was checked.
+
+03:30.891 --> 03:33.298
+The last column shows what it looks for.
+
+03:33.582 --> 03:36.437
+Click a website to see where its risk comes from.
+
+03:36.437 --> 03:38.885
+Kaapstore is a shop, and its risk is high.
+
+03:39.177 --> 03:43.281
+The risk has five parts. The bars show how much each of them adds.
+
+03:43.567 --> 03:46.380
+Under Why you find every reason, with its points.
+
+03:46.380 --> 03:49.938
+The first one here is about the companies that can follow you.
+
+03:50.231 --> 03:53.153
+One of them also collects so many details about your
+
+03:53.153 --> 03:56.019
+computer that it can recognise it without a cookie.
+
+03:56.302 --> 03:58.360
+On the right is what you can do about it.
+
+03:58.864 --> 04:02.868
+Further down, What it looks for lists those details, and who asked for them.
+
+04:03.156 --> 04:06.679
+A hidden drawing, for example, is made where you can’t see it.
+
+04:06.679 --> 04:09.974
+It comes out a little different on every kind of computer,
+
+04:09.974 --> 04:11.735
+so it works like a fingerprint.
+
+04:12.018 --> 04:15.741
+The next part tells you what each cookie is for, and how long it stays.
+
+04:16.037 --> 04:18.914
+A purple tag means that a cookie recognises you.
+
+04:19.195 --> 04:23.449
+Who else is on it names the other companies on the page, and what they do there.
+
+04:23.730 --> 04:27.697
+WebInsights can’t tell whether a shop is honest. For that,
+
+04:27.697 --> 04:30.844
+Check on VirusTotal opens a website that knows
+
+04:30.844 --> 04:33.786
+many dangerous ones. Only the name is sent.
+
+04:34.917 --> 04:37.674
+A check touches nothing. But many websites only
+
+04:37.674 --> 04:40.607
+start following you once you accept their cookies.
+
+04:40.897 --> 04:44.222
+This is the newspaper from part four, and its risk is low.
+
+04:44.507 --> 04:48.609
+Choose Open and watch, and you get a window of its own to look around in.
+
+04:48.894 --> 04:51.526
+The newspaper asks if it may use cookies.
+
+04:51.526 --> 04:54.287
+Let’s choose Accept all, as many people do.
+
+04:54.569 --> 04:57.933
+WebInsights watches along. Fourteen companies come in
+
+04:57.933 --> 05:01.488
+that can follow you, and the risk goes from low to high.
+
+05:01.770 --> 05:05.208
+You can also search there, or sign in, and see what that adds.
+
+05:05.503 --> 05:08.772
+When you close the window, everything in it is deleted.
+
+05:08.772 --> 05:11.150
+What WebInsights saw stays in your list.
+
+05:12.484 --> 05:14.623
+The Companies page turns it around.
+
+05:14.623 --> 05:18.411
+It shows who can follow you, and on how many of your websites.
+
+05:18.698 --> 05:22.679
+The more of them a company is on, the better it can put together where you go.
+
+05:22.973 --> 05:25.200
+Which ones opens the list of websites.
+
+05:25.487 --> 05:28.599
+The last column shows how a company recognises you:
+
+05:28.599 --> 05:31.893
+with a cookie, or with a fingerprint of your computer.
+
+05:33.426 --> 05:36.406
+Any website can look up a lot about your computer,
+
+05:36.406 --> 05:38.848
+without asking you. This page shows what.
+
+05:39.145 --> 05:41.621
+One of these details says little. Together,
+
+05:41.621 --> 05:45.017
+the first ones are often enough to recognise your computer.
+
+05:45.308 --> 05:48.369
+In the middle you see what websites find out here.
+
+05:48.369 --> 05:51.981
+WebInsights reads that itself, and doesn’t save or send it.
+
+05:52.273 --> 05:54.826
+On the right you see which of your websites looked it up.
+
+05:55.122 --> 05:57.869
+At the bottom is what needs your permission first,
+
+05:57.869 --> 06:00.890
+such as your location, your camera and your microphone.
+
+06:02.417 --> 06:05.550
+In Settings, you choose which browser is used for checks.
+
+06:05.835 --> 06:09.359
+Checks are kept for ninety days, unless you choose otherwise.
+
+06:09.359 --> 06:12.651
+They never hold the values of cookies, or what you typed.
+
+06:12.934 --> 06:15.049
+Clear everything deletes all checks,
+
+06:15.049 --> 06:19.455
+and what was read from your browsers. The browsers themselves don’t change.
+
+06:19.747 --> 06:22.367
+Below that, you can read how the risk is counted.
+
+06:22.657 --> 06:25.684
+And if Windows is set to dark, so is WebInsights.
+
+06:27.416 --> 06:31.570
+There are a few things to keep in mind. The risk is about your privacy.
+
+06:31.570 --> 06:34.379
+A low one doesn’t mean that a website is honest.
+
+06:34.665 --> 06:37.335
+Some websites refuse an automatic visit,
+
+06:37.335 --> 06:40.672
+or show it a puzzle. Use Open and watch for those.
+
+06:40.968 --> 06:45.158
+If you use an ad blocker, a check can find companies that never reach you.
+
+06:45.441 --> 06:48.700
+And Firefox can be read, but it can’t be used for checks.
+
+06:49.617 --> 06:51.468
+Check the websites you use most,
+
+06:51.468 --> 06:55.287
+and start with the ones that have a high risk. That’s WebInsights.

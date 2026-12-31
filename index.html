@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WebInsights: see what websites look up about you</title>
+<meta name="description" content="A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much risk each one is to your privacy.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://uzairjones.github.io/WebInsights/">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://uzairjones.github.io/WebInsights/">
+<meta property="og:title" content="WebInsights: see what websites look up about you">
+<meta property="og:description" content="A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much risk each one is to your privacy.">
+<meta property="og:image" content="https://uzairjones.github.io/WebInsights/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="See what websites look up about you: a made-up newspaper asks if it may use cookies, and after a yes WebInsights finds 14 companies and a risk of 57">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WebInsights","description":"A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much risk each one is to your privacy.","url":"https://uzairjones.github.io/WebInsights/","image":"https://uzairjones.github.io/WebInsights/social.png","applicationCategory":"SecurityApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","downloadUrl":"https://github.com/UzairJones/WebInsights/releases/latest","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ZAR"},"author":{"@type":"Person","name":"Uzair Jones","url":"https://github.com/UzairJones"}}</script>
+<style>
+@font-face { font-family: Overpass; src: url(overpass-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; ascent-override: 98%; descent-override: 28%; }
+:root { color-scheme: light; --purple: #7c3aed; --link: #6d28d9; --bright: #9b5cff; --lane: #1f1236; --on-black: #ddd6e8; --tint: #efe6ff; --line: #d8d2e0; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: #000; font: 17px/1.5 Overpass, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -.025em; }
+h2 { font-size: clamp(29px, 3.5vw, 42px); line-height: 1.12; }
+h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.01em; }
+p { margin: 0 0 14px; max-width: 62ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #000; }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 3px; border-radius: 4px; }
+img, svg { display: block; }
+img { width: 100%; height: auto; }
+.wrap { max-width: 1200px; margin: auto; padding-inline: max(20px, 4vw); }
+section { padding-block: clamp(56px, 7.5vw, 104px); }
+.tint { background: var(--tint); }
+.nb { white-space: nowrap; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* the black top */
+.hero, .guide, footer { background: #000; color: #fff; }
+.hero { padding-bottom: clamp(36px, 5vw, 64px); }
+.hero a:not(.btn), footer a { color: #fff; }
+.hero a:not(.btn):hover, footer a:hover { color: var(--on-black); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 18px; }
+nav a { padding-block: 11px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.name { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 4vw, 52px) clamp(36px, 4.5vw, 60px); }
+.top p { color: var(--on-black); }
+.top .lead { font-size: 20px; line-height: 1.45; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
+.btn { display: inline-block; padding: 12px 22px; border: 2px solid var(--purple); border-radius: 10px; background: var(--purple); color: #fff; font-weight: 700; text-decoration: none; }
+.btn:hover { background: var(--link); border-color: var(--link); color: #fff; }
+.btn.line { background: none; border-color: #fff; }
+.btn.line:hover { background: var(--lane); }
+.btn:focus-visible { border-radius: 10px; }
+.top .fine { font-size: 15px; }
+
+/* a newspaper with a question, and what WebInsights finds after each answer */
+.try { margin: 0; padding: 0; border: 0; }
+.try legend { margin-bottom: 18px; padding: 0; color: var(--on-black); }
+.both { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); }
+.window { position: relative; z-index: 1; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #17212b; color: #17212b; }
+.dots { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; background: #dcc8ff; }
+.dots i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--link); }
+.dots span { flex: 1; margin-left: 12px; padding: 3px 16px; border-radius: 14px; background: #fff; color: #000; font-size: 15px; }
+.paper { flex: 1; padding: 20px 26px 22px; background: #fff; font-family: Georgia, "Times New Roman", serif; }
+.paper b { display: block; padding-bottom: 8px; border-bottom: 3px solid; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
+.paper svg { width: 100%; height: clamp(120px, 14vw, 172px); margin-block: 16px 14px; border-radius: 4px; }
+.paper p { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.view { position: relative; }
+.advert { position: absolute; top: 14px; right: 14px; width: min(210px, 52%); padding: 12px 16px 14px; border-radius: 4px; background: #4a1d96; color: #fff; font: 13px/1.3 Overpass, "Segoe UI", system-ui, sans-serif; visibility: hidden; }
+.advert strong { display: block; margin-top: 4px; font-size: 19px; line-height: 1.2; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 18px 26px 20px; background: #17212b; color: #fff; }
+.ask p { flex: 1 1 210px; margin: 0; font-size: 15.5px; line-height: 1.4; }
+.ask b { display: block; font-size: 19px; }
+.ask label { display: inline-block; padding: 10px 18px; border: 2px solid #fff; border-radius: 10px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ask label + label { margin-left: 8px; }
+.ask label:hover { background: #33404d; }
+.ask .yes, #reject:checked ~ .both .no { background: #fff; color: #17212b; }
+#reject:checked ~ .both .yes { background: none; color: #fff; }
+.ask .yes:hover { background: var(--tint); color: #17212b; }
+#reject:focus-visible ~ .both .no, #accept:focus-visible ~ .both .yes { outline: 3px solid var(--bright); outline-offset: 3px; }
+.found { display: grid; margin: 22px 0 22px -22px; padding: 30px 34px 30px 60px; border-radius: 0 22px 22px 0; background: var(--lane); }
+.found > div { grid-area: 1 / 1; align-self: center; }
+.found p { color: var(--on-black); }
+.found .score { display: flex; align-items: center; gap: 18px; margin-bottom: 6px; color: #fff; }
+.count { font-size: 84px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.level { padding: 3px 14px; border-radius: 9px; font-size: 20px; font-weight: 700; }
+.good { background: #0b3520; color: #74dfa3; }
+.bad { background: #4d0f22; color: #ff9db0; }
+.found .fine { font-size: 15px; }
+.found .who { margin-block: 18px 12px; color: #fff; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; padding: 0; list-style: none; }
+.chips li { padding: 2px 11px; border-radius: 7px; background: var(--purple); font-size: 15px; font-weight: 600; }
+.after, #accept:checked ~ .both .before { visibility: hidden; }
+#accept:checked ~ .both .after, #accept:checked ~ .both .advert { visibility: visible; }
+@property --n { syntax: "<integer>"; initial-value: 57; inherits: false; }
+.after .count::before { counter-reset: n var(--n, 57); content: counter(n); }
+#accept:checked ~ .both .after .count::before { animation: count 1s cubic-bezier(.2, .7, .3, 1) backwards; }
+#accept:checked ~ .both .chips li { animation: arrive .45s cubic-bezier(.2, .75, .25, 1) calc(var(--i) * 65ms) backwards; }
+#accept:checked ~ .both .advert { animation: pop .3s cubic-bezier(.2, .75, .25, 1) .5s backwards; }
+@keyframes count { from { --n: 0; } }
+@keyframes arrive { from { opacity: 0; transform: translateX(-46px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.9); } }
+
+/* the rest */
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(32px, 6vw, 88px); margin-bottom: clamp(30px, 4vw, 52px); }
+.frame { border-radius: 14px; }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pair h2 { margin-bottom: 18px; }
+table { width: 100%; margin-top: 28px; border-collapse: collapse; text-align: left; }
+th { font-weight: 700; }
+thead th { padding: 0 24px 12px 0; border-bottom: 2px solid #000; }
+tbody th, td { padding: 18px 24px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tint td, .tint tbody th { border-color: #cbb8e8; }
+tbody th { width: 22%; font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+td:nth-child(2) { width: 32%; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 6vw, 88px); }
+.two h2 { margin-bottom: 20px; }
+.dash { margin: 0 0 16px; padding: 0; list-style: none; }
+.dash li { position: relative; margin-bottom: 14px; padding-left: 30px; max-width: 60ch; text-wrap: pretty; }
+.dash li::before { content: ""; position: absolute; left: 0; top: .32em; width: 15px; height: 15px; border-radius: 4px; background: var(--purple); }
+.steps { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; margin-bottom: 18px; padding-left: 52px; min-height: 36px; max-width: 60ch; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -3px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #000; color: #fff; font-weight: 800; }
+.guide p { color: var(--on-black); }
+.guide video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 0 0 2px var(--purple); }
+.parts { columns: 2; column-gap: clamp(32px, 6vw, 88px); margin: 28px 0 0; padding: 0; list-style: none; }
+.parts li { display: flex; gap: 18px; padding-block: 7px; break-inside: avoid; }
+.parts span { flex: 0 0 3em; color: var(--on-black); font-variant-numeric: tabular-nums; }
+.start h3 { margin-bottom: 14px; }
+pre { margin: 16px 0; padding: 20px 22px; border-radius: 14px; background: #000; color: #fff; font: 14px/1.75 "Cascadia Mono", Consolas, ui-monospace, monospace; overflow-x: auto; }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { margin-top: 24px; border-top: 2px solid #000; }
+summary { margin-left: 22px; padding-block: 16px; font-size: 18px; font-weight: 700; line-height: 1.35; list-style-position: outside; text-wrap: balance; cursor: pointer; }
+summary::marker { color: var(--purple); }
+summary:hover { color: var(--link); }
+details p { margin-left: 22px; padding-bottom: 20px; }
+code { font: .92em "Cascadia Mono", Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+pre code { font: inherit; overflow-wrap: normal; }
+footer { padding-block: 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+footer p { flex-basis: 100%; margin: 6px 0 0; font-size: 15px; color: var(--on-black); }
+
+@media (max-width: 900px) {
+  .top, .intro, .pair, .two, .both { grid-template-columns: minmax(0, 1fr); }
+  .top { align-items: start; }
+  .window { border-radius: 22px 22px 0 0; }
+  .found { margin: 0; padding: 28px 26px 30px; border-radius: 0 0 22px 22px; }
+  .after, #accept:checked ~ .both .before { display: none; }
+  #accept:checked ~ .both .after { display: block; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .top .lead { font-size: 18.5px; }
+  .name { flex-basis: 100%; }
+  .parts { columns: 1; }
+  nav { gap: 0 20px; padding-block: 16px 6px; }
+  .acts .btn { flex: 1 1 auto; text-align: center; }
+  .paper { padding: 16px 18px 18px; }
+  .paper b { font-size: 26px; }
+  .paper p { font-size: 20px; }
+  .ask { padding: 16px 18px 18px; }
+  .ask > span { display: flex; flex: 1 1 100%; gap: 8px; }
+  .ask label { flex: 1; padding-inline: 8px; text-align: center; }
+  .ask label + label { margin: 0; }
+  .found { padding: 24px 18px 26px; }
+  .count { font-size: 72px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody { display: block; }
+  tbody { border-top: 2px solid #000; }
+  tbody tr { display: block; padding-block: 16px; border-bottom: 1px solid #cbb8e8; }
+  tbody th, tbody td, td:nth-child(2) { display: block; width: auto; padding: 0 0 8px; border: 0; }
+  td::before { content: attr(data-is) " "; font-weight: 700; }
+}
+@media (max-width: 370px) {
+  nav { gap: 0 10px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #accept:checked ~ .both .after .count::before, #accept:checked ~ .both .chips li, #accept:checked ~ .both .advert { animation: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <mask id="mark-gaps"><path fill="#fff" d="M0 0h64v64H0z"/><path d="M38 38l17 17" stroke="#000" stroke-width="13" stroke-linecap="round"/><circle cx="38" cy="38" r="19"/><path d="M5 19h50v3H5z"/></mask>
+  <mask id="mark-bite"><path fill="#fff" d="M0 0h64v64H0z"/><circle cx="44.500" cy="32.500" r="4.500"/></mask>
+  <symbol id="mark" viewBox="0 0 64 64"><path mask="url(#mark-gaps)" fill="currentColor" d="M11 9h38a5 5 0 0 1 5 5v30a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z"/><path d="M49 49l6 6" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="38" cy="38" r="14" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="38" cy="38" r="7" fill="currentColor" mask="url(#mark-bite)"/></symbol>
+</svg>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <span class="name"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>WebInsights</span>
+      <a href="#features">Features</a>
+      <a href="#guide">Video guide</a>
+      <a href="#start">Get started</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/UzairJones/WebInsights">GitHub</a>
+    </nav>
+    <div class="top">
+      <h1>See what websites look up about you</h1>
+      <div>
+        <p class="lead">WebInsights is a Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and which companies they bring along. Each website gets a risk from 0 to 100, with the reasons.</p>
+        <div class="acts">
+          <a class="btn" href="https://github.com/UzairJones/WebInsights/releases/download/v1.0.0/WebInsights-1.0.0-setup.exe">Download for Windows</a>
+          <a class="btn line" href="https://github.com/UzairJones/WebInsights">Source code</a>
+        </div>
+        <p class="fine">Version 1.0.0, 14 MB. For Windows 10 or 11 (64-bit), so far only tested on Windows 11.</p>
+      </div>
+    </div>
+    <fieldset class="try">
+      <legend>Try it on a made-up newspaper. Answer its question, and see what WebInsights finds.</legend>
+      <input class="unseen" type="radio" name="answer" id="reject">
+      <input class="unseen" type="radio" name="answer" id="accept">
+      <div class="both">
+        <div class="window">
+          <div class="dots"><i></i><i></i><i></i><span>harbournews.example</span></div>
+          <div class="paper">
+            <b>Harbour News</b>
+            <div class="view"><svg viewBox="0 0 640 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#bfe0ef" d="M0 0h640v210H0z"/><circle cx="520" cy="48" r="26" fill="#fff3c4"/><path fill="#7fa9bd" d="M0 104l90-36 80 26 120-50 130 57 100-30 120 38v40H0z"/><path fill="#2f6f8f" d="M0 136h640v74H0z"/><path fill="#fff" d="M206 96h190l22 24H190z"/><path fill="#17212b" d="M164 120h286l-26 42H190z"/><path fill="#c2541b" d="M300 66h26v30h-26z"/><path stroke="#9cc7da" stroke-width="4" d="M40 182h120M250 194h150M470 176h110"/></svg><div class="advert">Advertisement<strong>Still looking at that blue tent?</strong></div></div>
+            <p>The new ferry sails on Monday, and the first week is free</p>
+          </div>
+          <div class="ask">
+            <p><b>May we use cookies?</b>We and our 214 partners use them to show you adverts, and to see what you read.</p>
+            <span><label class="no" for="reject">Reject all</label><label class="yes" for="accept">Accept all</label></span>
+          </div>
+        </div>
+        <div class="found" aria-live="polite">
+          <div class="before">
+            <p class="score"><span class="count">0</span><span class="level good">Low risk</span></p>
+            <p class="fine">Out of 100. Below 20 is low, from 50 is high.</p>
+            <p class="who">Nobody can follow you here</p>
+            <p>The newspaper looks up your browser, your language and your screen size, as almost every website does.</p>
+          </div>
+          <div class="after">
+            <p class="score"><span class="unseen">57</span><span class="count" aria-hidden="true"></span><span class="level bad">High risk</span></p>
+            <p class="fine">Out of 100. Below 20 is low, from 50 is high.</p>
+            <p class="who">14 companies can follow you</p>
+            <ul class="chips">
+              <li style="--i:1">Google</li><li style="--i:2">Meta</li><li style="--i:3">TikTok</li><li style="--i:4">Microsoft</li><li style="--i:5">Criteo</li><li style="--i:6">Taboola</li><li style="--i:7">The Trade Desk</li><li style="--i:8">Magnite</li><li style="--i:9">PubMatic</li><li style="--i:10">Index Exchange</li><li style="--i:11">Comscore</li><li style="--i:12">Google Analytics</li><li style="--i:13">adverts.example</li><li style="--i:14">audience.example</li>
+            </ul>
+            <p>There are now 23 cookies in your browser. One company can even recognise your computer without them, by its graphics card, its fonts, its battery, a hidden drawing and a silent sound.</p>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</header>
+<main>
+  <section id="features">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Every website you use, with its risk</h2>
+        <div>
+          <p>WebInsights lists the websites that keep something in your browsers. Check the ones you use most, and you see how much risk each one is, who can follow you there, and what it looks up.</p>
+          <p>You can search and sort the list, and save it as a spreadsheet.</p>
+        </div>
+      </div>
+      <picture>
+        <source media="(max-width: 760px)" srcset="websites-phone.webp" width="932" height="1260">
+        <img class="frame" src="websites.webp" width="2560" height="1560" loading="lazy" alt="The Websites page with 23 made-up websites. A shop, two newspapers and a recipe website have a high risk. A running club, a weather website and two others have a medium one.">
+      </picture>
+    </div>
+  </section>
+  <section class="tint">
+    <div class="wrap pair">
+      <div>
+        <h2>The reasons, point by point</h2>
+        <p>Every website starts at 0. It gets points for things like companies that can follow you, details that make your computer easy to recognise, or missing encryption. Its page lists each point and why.</p>
+        <p>It also says what each cookie is for, if its name is known, and what you can do.</p>
+        <p><a href="https://github.com/UzairJones/WebInsights#the-risk">How the points are counted</a></p>
+      </div>
+      <div>
+        <picture>
+          <source media="(max-width: 760px)" srcset="reasons-phone.webp" width="740" height="1698">
+          <img class="frame" src="reasons.webp" width="1374" height="1320" loading="lazy" alt="The made-up shop kaapstore.example has a risk of 60, which is high. It got 20 points for seven companies that can follow you, 20 because it can recognise your computer without cookies, 8 for cookies that recognise you, and 8 because your visit can be recorded.">
+        </picture>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="intro">
+        <h2>Who follows you from one website to the next</h2>
+        <div>
+          <p>One company on one website knows little. The same company on half of your websites can put together where you go. WebInsights shows who that is, on which of your websites, and how they recognise you.</p>
+        </div>
+      </div>
+      <picture>
+        <source media="(max-width: 760px)" srcset="companies-phone.webp" width="890" height="1272">
+        <img src="companies.webp" width="2002" height="1024" loading="lazy" alt="The Companies page: Google Analytics is on 18 of the made-up websites, Google on 13 and Meta on 11. The invented company audience.example recognises the computer by a fingerprint on 4 of them.">
+      </picture>
+    </div>
+  </section>
+  <section class="tint">
+    <div class="wrap">
+      <h2>Three ways to find out</h2>
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Way</th><th role="columnheader" scope="col">What it needs</th><th role="columnheader" scope="col">What you see</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Reading your browsers</th><td role="cell" data-is="Needs:">Nothing. It happens by itself, for Chrome, Edge and Firefox. Chrome and Edge lock their cookies while they’re open</td><td role="cell" data-is="Shows:">The cookies, cache and storage of every website, and what it may use, such as your location</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Checking a website</th><td role="cell" data-is="Needs:">Chrome or Edge, and your click</td><td role="cell" data-is="Shows:">What it looks up, which cookies it sets and which companies it brings along, before anyone clicks anything</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Open and watch</th><td role="cell" data-is="Needs:">The same, and you looking around</td><td role="cell" data-is="Shows:">What it adds when you accept its cookies, search or sign in</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>What it can’t tell you</h2>
+        <ul class="dash">
+          <li>Whether a website is honest. A scam can have a low risk here. On a website’s page you can look it up on VirusTotal, which knows many dangerous ones.</li>
+          <li>What happens after you accept cookies, unless you use Open and watch. A check touches nothing, so the real risk can be higher.</li>
+          <li>What a website does if it refuses an automatic visit or shows it a puzzle. WebInsights says so when it notices.</li>
+          <li>What your own browser already blocks. A check can find companies that never reach you.</li>
+        </ul>
+        <p><a href="https://github.com/UzairJones/WebInsights#limits">All limits</a></p>
+      </div>
+      <div>
+        <h2>Your data</h2>
+        <ul class="dash">
+          <li>Everything stays on your computer. Checks are deleted after 90 days, unless you change that.</li>
+          <li>WebInsights never opens the files with your passwords and history, doesn’t read what’s in your cookies, and never changes a browser’s files.</li>
+          <li>Checks use an empty browser of their own, which is deleted afterwards. The website only sees a visit from your internet address, like any other visit.</li>
+          <li>WebInsights’ own code sends nothing to anyone. Its window uses Microsoft WebView2, which can make connections of its own.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="guide" id="guide">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Watch the full guide</h2>
+        <div>
+          <p>This seven-minute video shows how to install WebInsights, check your websites, and see what one does once you accept its cookies. You can turn on English subtitles in the player.</p>
+          <p>The computer and the websites in it are made up, and the voice is computer-generated.</p>
+        </div>
+      </div>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="guide-poster.webp" aria-label="WebInsights: the full guide">
+        <source src="guide.mp4" type="video/mp4">
+        <track kind="subtitles" src="guide.vtt" srclang="en" label="English">
+        <a href="guide.mp4">Download the video</a>
+      </video>
+      <ul class="parts" aria-label="Parts of the video">
+        <li><span>0:25</span>Install it</li>
+        <li><span>1:02</span>Let it read your browsers</li>
+        <li><span>1:58</span>The Websites page</li>
+        <li><span>2:36</span>Check your websites</li>
+        <li><span>3:26</span>One website up close</li>
+        <li><span>4:34</span>Open and watch</li>
+        <li><span>5:12</span>Companies</li>
+        <li><span>5:33</span>Your computer</li>
+        <li><span>6:02</span>Settings</li>
+        <li><span>6:27</span>What it can’t tell you</li>
+      </ul>
+    </div>
+  </section>
+  <section class="tint" id="start">
+    <div class="wrap two start">
+      <div>
+        <h2>Get started</h2>
+        <ol class="steps">
+          <li><a href="https://github.com/UzairJones/WebInsights/releases/download/v1.0.0/WebInsights-1.0.0-setup.exe">Download the installer</a> and run it. Installed just for you, it doesn’t need an administrator password.</li>
+          <li>Windows may say that it <em>protected your PC</em>, because the app isn’t signed with a paid certificate. If you downloaded it from here, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li>Open WebInsights. It reads your browsers straight away. Choose <b>Check the 10 ones you use most</b> to see how much risk they are.</li>
+        </ol>
+        <p>To run it without installing, <a href="https://github.com/UzairJones/WebInsights/releases/download/v1.0.0/WebInsights-1.0.0-windows.zip">download the zip</a>, unpack it and start <code>WebInsights.exe</code>.</p>
+      </div>
+      <div>
+        <h3>Or run it from the source</h3>
+        <p>You need <a href="https://git-scm.com/">Git</a> and <a href="https://www.python.org/">Python</a> 3.11 or newer.</p>
+<pre tabindex="0"><code>git clone https://github.com/UzairJones/WebInsights.git
+cd WebInsights
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m webinsights</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="questions">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is WebInsights free?</summary><p>Yes. It’s open source under the <a href="https://github.com/UzairJones/WebInsights/blob/main/LICENSE">Apache License 2.0</a>, so you can use, change and share it, including for paid work.</p></details>
+      <details><summary>Does it block anything?</summary><p>No, it only shows what happens. The page of a website says what helps there, such as choosing “Reject all”, or blocking third-party cookies in your browser’s settings.</p></details>
+      <details><summary>Why does it want to close Chrome?</summary><p>Chrome and Edge lock their cookies while they’re open, so WebInsights reads those when you close the browser. It can also close it for a few seconds and bring your windows back, but only if you say so twice. You can leave it open too, and see everything except those cookies.</p></details>
+      <details><summary>Does a website notice that I check it?</summary><p>It sees a visit from your internet address, like any other visit. It doesn’t see your accounts or your cookies, because the check uses an empty browser.</p></details>
+      <details><summary>How do I check that my download is genuine?</summary><p>Run <code>Get-FileHash</code> on the file in PowerShell, and compare the result with the <span class="nb">SHA-256</span> on the <a href="https://github.com/UzairJones/WebInsights/releases/latest">release page</a>.</p></details>
+      <details><summary>Does it work on a Mac, Linux or a phone?</summary><p>No, it’s made for Windows.</p></details>
+      <details><summary>How do I remove it?</summary><p>Uninstall it in the Windows settings. That leaves the names of your websites in <code>%LOCALAPPDATA%\WebInsights</code>. Choose <b>Clear everything</b> in WebInsights first, or delete that folder afterwards.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="name"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>WebInsights</span>
+    <a href="https://github.com/UzairJones/WebInsights">Source code</a>
+    <a href="https://github.com/UzairJones/WebInsights/releases">All versions</a>
+    <a href="https://github.com/UzairJones/WebInsights/issues">Report a problem</a>
+    <a href="https://uzairjones.github.io/AppInsights/">AppInsights, for your apps</a>
+    <p>Copyright 2026 Uzair Jones. Licensed under the <a href="https://github.com/UzairJones/WebInsights/blob/main/LICENSE">Apache License 2.0</a>. The computer and the websites in the pictures and the video are made up. The font is Overpass, under the <a href="overpass-OFL.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
