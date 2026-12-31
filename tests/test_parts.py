@@ -3,7 +3,7 @@ import struct
 
 import pytest
 
-from webinsights import cache, leveldb
+from webinsights import cache, devtools, leveldb
 from webinsights.companies import PURPOSES, _table, company_of, place_of, purpose_of, same_owner
 from webinsights.cookies import KINDS, meaning_of
 from webinsights.machine import FACTS
@@ -189,3 +189,14 @@ def test_a_cache_that_goes_in_circles(tmp_path):
     (tmp_path / "index").write_bytes(b"something else" * 60)
     with pytest.raises(cache.Unreadable):
         list(cache.files(tmp_path))
+
+
+def test_temporary_files_of_the_browser_are_deleted_too(tmp_path):
+    """Browsers leave unfinished downloads of their own among the temporary files, some of them many megabytes."""
+    program, visits = tmp_path / "browser.cmd", tmp_path / "visits"
+    program.write_text('@echo unfinished> "%TEMP%\\left.tmp"\n@echo %TEMP% %TMP%> "%~dp0said.txt"\n')
+    browser = devtools.Browser(str(program), visits / "one", lambda *_: None, True)
+    browser.process.wait(20)
+    assert (visits / "one-temporary" / "left.tmp").exists()
+    browser.close()
+    assert (tmp_path / "said.txt").read_text().split(str(visits))[1:] == ["\\one-temporary ", "\\one-temporary\n"] and not list(visits.iterdir())

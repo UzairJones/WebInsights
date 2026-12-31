@@ -40,7 +40,9 @@ class Browser:
     def __init__(self, program: str, folder: Path, on_event: Callable[[str, str, dict], None], hidden: bool, extra: tuple[str, ...] = ()):
         self.folder, self.closed = folder, threading.Event()
         self._on_event, self._lock, self._number, self._waiting = on_event, threading.Lock(), 0, {}
+        self._temporary = folder.with_name(folder.name + "-temporary")      # browsers leave unfinished downloads of their own there
         (folder / "Default").mkdir(parents=True, exist_ok=True)
+        self._temporary.mkdir(exist_ok=True)
         (folder / "Default" / "Preferences").write_text(json.dumps(SETTINGS), encoding="utf-8")
         theirs_in, ours_out = _winapi.CreatePipe(None, 0)
         ours_in, theirs_out = _winapi.CreatePipe(None, 0)
@@ -50,7 +52,7 @@ class Browser:
             self.process = subprocess.Popen(
                 [program, f"--user-data-dir={folder}", "--remote-debugging-pipe", f"--remote-debugging-io-pipes={theirs_in},{theirs_out}",
                  *START, *(("--headless=new", "--mute-audio", "--window-size=1366,900") if hidden else ()), *extra],
-                startupinfo=subprocess.STARTUPINFO(lpAttributeList={"handle_list": [theirs_in, theirs_out]}), env=_environment(),
+                startupinfo=subprocess.STARTUPINFO(lpAttributeList={"handle_list": [theirs_in, theirs_out]}), env=_environment(self._temporary),
                 cwd=os.path.dirname(program), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError as exc:
             _winapi.CloseHandle(ours_out)
@@ -145,13 +147,15 @@ class Browser:
             except OSError:
                 pass
         end = time.monotonic() + 3
-        while not delete(self.folder) and time.monotonic() < end:
-            time.sleep(0.1)
+        for folder in (self.folder, self._temporary):
+            while not delete(folder) and time.monotonic() < end:
+                time.sleep(0.1)
 
 
-def _environment() -> dict[str, str]:
-    """Without what the packaged app and its own window need."""
-    return {name: value for name, value in os.environ.items() if not name.upper().startswith(("_PYI", "_MEI", "WEBVIEW2_", "WEBINSIGHTS_"))}
+def _environment(temporary: Path) -> dict[str, str]:
+    """Without what the packaged app and its own window need, and with another folder for temporary files."""
+    kept = {name: value for name, value in os.environ.items() if not name.upper().startswith(("_PYI", "_MEI", "WEBVIEW2_", "WEBINSIGHTS_"))}
+    return {**kept, "TEMP": str(temporary), "TMP": str(temporary)}
 
 
 def delete(folder: Path) -> bool:

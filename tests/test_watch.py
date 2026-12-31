@@ -17,7 +17,7 @@ def watch(program, web, tmp_path_factory):
     recorder = Watch(program, tmp_path_factory.mktemp("watch") / "visit", True, web.flags)
     yield recorder
     recorder.close()
-    assert not recorder.browser.folder.exists()
+    assert not list(recorder.browser.folder.parent.iterdir())
 
 
 @pytest.fixture(scope="module")
