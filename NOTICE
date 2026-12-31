@@ -1,0 +1,13 @@
+WebInsights
+Copyright 2026 Uzair Jones
+
+It includes work of others:
+
+Open Cookie Database, https://github.com/jkwakman/Open-Cookie-Database, Apache License 2.0
+    webinsights/data/cookies.json is a shorter and changed form of it, made by packaging/cookie_list.py.
+
+Public Suffix List, https://publicsuffix.org, Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/
+    webinsights/data/public_suffix_list.dat, unchanged.
+
+Overpass, https://github.com/RedHatOfficial/Overpass, SIL Open Font License 1.1
+    webinsights/web/overpass-*.woff2, with the licence in webinsights/web/overpass-OFL.txt.

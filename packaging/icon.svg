@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="WebInsights icon: a magnifying glass over a cookie in a browser window">
+<defs>
+<clipPath id="window"><rect x="96" y="160" width="800" height="640" rx="64"></rect></clipPath>
+<mask id="bite"><rect width="1024" height="1024" fill="#fff"></rect><circle cx="744" cy="512" r="58"></circle><circle cx="668" cy="470" r="26"></circle></mask>
+</defs>
+<rect width="1024" height="1024" rx="230" fill="#000000"></rect>
+<g clip-path="url(#window)">
+<rect x="96" y="160" width="800" height="640" fill="#4A2496"></rect>
+<rect x="96" y="160" width="800" height="118" fill="#6F3BD6"></rect>
+</g>
+<g fill="#FFFFFF"><circle cx="162" cy="219" r="17"></circle><circle cx="216" cy="219" r="17"></circle><circle cx="270" cy="219" r="17"></circle></g>
+<rect x="336" y="190" width="500" height="58" rx="29" fill="#B48CFF"></rect>
+<g fill="#7E55CC">
+<rect x="156" y="336" width="250" height="44" rx="22"></rect>
+<rect x="156" y="412" width="170" height="44" rx="22"></rect>
+<rect x="156" y="560" width="200" height="44" rx="22"></rect>
+<rect x="156" y="636" width="150" height="44" rx="22"></rect>
+</g>
+<path d="M640 610L908 878" stroke="#000000" stroke-width="128" stroke-linecap="round"></path>
+<circle cx="640" cy="590" r="262" fill="#000000"></circle>
+<path d="M796 746L908 858" stroke="#FFFFFF" stroke-width="88" stroke-linecap="round"></path>
+<circle cx="640" cy="590" r="224" fill="#160C2B" stroke="#FFFFFF" stroke-width="42"></circle>
+<g mask="url(#bite)">
+<circle cx="640" cy="594" r="140" fill="#9B5CFF"></circle>
+<g fill="#FFFFFF"><circle cx="586" cy="556" r="21"></circle><circle cx="652" cy="602" r="24"></circle><circle cx="584" cy="652" r="19"></circle><circle cx="680" cy="676" r="21"></circle></g>
+</g>
+</svg>
