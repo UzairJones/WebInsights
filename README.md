@@ -5,7 +5,7 @@
 A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much
 risk each one is to your privacy.
 
-**[Download](https://github.com/UzairJones/WebInsights/releases/latest)**
+**[Download](https://github.com/UzairJones/WebInsights/releases/latest)** · **[Website](https://uzairjones.github.io/WebInsights/)**
 
 ![The page of one website: a high risk, the reasons for it, and what you can do](docs/website.png)
 
