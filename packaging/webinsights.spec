@@ -1,4 +1,5 @@
 # PyInstaller recipe for the Windows app. Run it through packaging\build.ps1.
+import shutil
 import sys
 from importlib.metadata import files, packages_distributions
 from pathlib import Path
@@ -36,3 +37,5 @@ exe = EXE(PYZ(analysis.pure), analysis.scripts, [], exclude_binaries=True, name=
           upx=False,      # packed programs trip virus scanners
           icon=ICON, version=version)
 COLLECT(exe, analysis.binaries, analysis.datas, name="WebInsights", upx=False)
+# .NET reads its settings next to the program, and PyInstaller puts every other file in a folder below it
+shutil.copy(ROOT / "packaging" / "WebInsights.exe.config", Path(DISTPATH) / "WebInsights")
