@@ -186,8 +186,8 @@ function drawWebsites(data) {
     h("div", { class: "bar" },
       h("div", { class: "tabs", role: "group", "aria-label": "Show" }, Object.entries(FILTERS).map(([id, [label, test]]) =>
         h("button", { "aria-pressed": String(!words && state.filter === id), "data-focus": "filter-" + id, onclick: () => { state.filter = id; state.search = ""; state.all = {}; again(drawWebsites, data); } }, label, h("span", {}, sites.filter(test).length)))),
-      h("input", { type: "search", placeholder: "Search", "aria-label": "Search websites and companies", value: state.search, "data-focus": "search", oninput: (e) => { state.search = e.target.value; draw(data, drawWebsites); } }),
-      !never && h("select", { "aria-label": "Sort by", "data-focus": "sort", onchange: (e) => { state.sort = e.target.value; again(drawWebsites, data); } }, Object.entries(SORTS).map(([id, [label]]) => h("option", { value: id, selected: state.sort === id }, label)))),
+      h("div", { class: "find" }, h("input", { type: "search", placeholder: "Search", "aria-label": "Search websites and companies", value: state.search, "data-focus": "search", oninput: (e) => { state.search = e.target.value; draw(data, drawWebsites); } }),
+        !never && h("select", { "aria-label": "Sort by", "data-focus": "sort", onchange: (e) => { state.sort = e.target.value; again(drawWebsites, data); } }, Object.entries(SORTS).map(([id, [label]]) => h("option", { value: id, selected: state.sort === id }, label))))),
     never && found.length > 0 && h("p", { class: "soft" }, "You never opened these yourself. They came along with other websites, and left cookies in your browser."),
     never && shown.length ? h("table", {}, h("colgroup", {}, h("col", { width: "38%" }), h("col"), h("col", { width: "14%" })),
       h("thead", {}, h("tr", {}, h("th", {}, "Address"), h("th", {}, "Belongs to"), h("th", { class: "num" }, "Cookies"))),

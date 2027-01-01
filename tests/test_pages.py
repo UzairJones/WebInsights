@@ -15,6 +15,10 @@ BRIDGE = """window.pywebview = { api: new Proxy({}, { get: (_, name) => (...args
 addEventListener('load', () => dispatchEvent(new Event('pywebviewready')));"""
 TOO_WIDE = """() => [document.documentElement, document.querySelector('#main'), ...document.querySelectorAll('main .page, main .card, main table, main .head')]
 .filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => `${node.tagName}.${node.className} ${node.scrollWidth} > ${node.clientWidth}`)"""
+LINES = """(counts) => {        // on which line the filters, the search box and the sort menu are
+  document.querySelectorAll('.tabs span').forEach((count, n) => { if (counts) count.textContent = counts[n]; });
+  return ['.tabs button:last-child', '.bar input', '.bar select'].map((name) => { const box = document.querySelector(name).getBoundingClientRect(); return Math.round(box.top + box.height / 2); });
+}"""
 UNNAMED = """() => [...document.querySelectorAll('button, input, select, summary, progress')].filter((node) => !(node.textContent.trim() || node.getAttribute('aria-label'))).map((node) => node.outerHTML.slice(0, 80))"""
 
 
@@ -92,6 +96,17 @@ def test_finding_a_website(page):
     page.fill("input[type=search]", "")
     page.select_option("select", "name")
     assert names() == sorted(names())
+
+
+def test_the_search_box_and_the_sort_menu_share_a_line(page):
+    """Real browsers know many more websites than these, which makes the filters wider."""
+    usual = page.viewport_size["width"] == 1240
+    if usual:
+        page.set_viewport_size({"width": 1224, "height": 760})         # what is left inside the window the app opens with
+    for counts in (None, [148, 37, 52, 59, 96, 213], [1284, 312, 455, 517, 1043, 2961]):
+        filters, search, sort = page.evaluate(LINES, counts)
+        assert abs(search - sort) <= 1 and (abs(filters - sort) <= 1 or not usual or (counts and counts[0] > 999))
+        look(page)
 
 
 def test_an_open_page_follows_along(page):

@@ -84,12 +84,14 @@ main > p { padding: 24px var(--side); color: var(--frame-soft); }
 
 .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs button { border: 2px solid var(--line); border-radius: 10px; background: none; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+.tabs button { border: 2px solid var(--line); border-radius: 10px; background: none; padding: 6px 11px; font-weight: 600; cursor: pointer; }
 .tabs button:hover { background: var(--hover); }
 .tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .tabs span { margin-left: 6px; font-weight: 400; }
 input[type="search"], select { padding: 6px 12px; border: 2px solid var(--edge); border-radius: 10px; background: var(--paper); }
-input[type="search"] { flex: 1 1 150px; min-width: 0; max-width: 230px; margin-left: auto; }
+/* The search box and the sort menu stay side by side, also when there is no room for them next to the filters */
+.find { display: flex; flex: 1 1 258px; min-width: 0; justify-content: flex-end; gap: 12px; }
+.find input { flex: 1 1 110px; min-width: 0; max-width: 230px; }
 ::placeholder { color: var(--soft); opacity: 1; }
 
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
