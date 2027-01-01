@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from webinsights.companies import PURPOSES, Company, _table, company_of, purpose_of, same_owner
+from webinsights.companies import PURPOSES, Company, _table, company_of, owner_of, purpose_of, same_owner
 from webinsights.cookies import meaning_of
 from webinsights.machine import FACTS
 from webinsights.sites import site_of
@@ -119,7 +119,7 @@ _NAMES: dict[str, Company] = {}
 
 
 def _is_own(site: str, company: Company) -> bool:
-    mine = company_of(site)
+    mine = owner_of(site)
     return bool(mine and mine.owner == company.owner)
 
 
@@ -178,7 +178,7 @@ def _tracking(site: str, seen: dict | None, kept: dict | None) -> list[Reason]:
     if readers:
         out.append(Reason("tracking", 5, "Others notice what you type", f"{_listed(readers)} listen{'s' if len(readers) == 1 else ''} to the keyboard or to forms on this website. "
                           "That can be harmless, but it can also be used to read what you type before you send it.", "Don't type anything here that you would not want others to read, also when you don't send it."))
-    mine = company_of(site)
+    mine = owner_of(site)
     if mine and any(c.owner == mine.owner and c.tracks for c in _table().values()):
         out.append(Reason("tracking", 10 if mine.tracks else 6, f"It belongs to {mine.owner}", f"{mine.owner} is also present on many other websites, and can add what you do here to what it knows from there.",
                           f"Look at the privacy settings of your {mine.owner} account, or don't sign in when you don't need to."))

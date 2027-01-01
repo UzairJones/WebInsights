@@ -355,6 +355,7 @@ files
  Shopify: shopify.com cdn.shopify.com shopifycdn.com shopifysvc.com shopifycloud.com
  WordPress: wp.com w.org wordpress.com gravatar.com
  GitHub: githubusercontent.com github.io githubassets.com
+ Google: blogspot.com
  Wikimedia: wikimedia.org wikipedia.org
  Squarespace: squarespace.com squarespace-cdn.com sqspcdn.com
  Wix: wix.com wixstatic.com parastorage.com
@@ -430,7 +431,7 @@ reviews
 
 # What people visit themselves, so a company isn't counted as a stranger on its own websites
 _OWN = {
-    "Google": "google.com google.co.za google.co.uk gmail.com blogger.com blogspot.com withgoogle.com google.dev android.com",
+    "Google": "google.com google.co.za google.co.uk gmail.com blogger.com withgoogle.com google.dev android.com",
     "Microsoft": "microsoft.com live.com office.com bing.com msn.com outlook.com sharepoint.com office365.com skype.com windows.com github.com",
     "Amazon": "amazon.com amazon.co.za amazon.co.uk amazon.de aws.amazon.com imdb.com primevideo.com audible.com a2z.com",
     "Yahoo": "yahoo.com yahoo.co.jp aol.com yimg.com", "Apple": "apple.com icloud.com", "Wikimedia": "wikidata.org wiktionary.org mediawiki.org",
@@ -510,10 +511,16 @@ def purpose_of(places: list[str]) -> Company | None:
     return min(found, key=lambda c: order.index(c.purpose) if c.purpose else len(order), default=None)
 
 
+def owner_of(site: str) -> Company | None:
+    """The company that a website belongs to. Everyone can have a website under github.io, so those don't belong to GitHub."""
+    company = company_of(site)
+    return None if company and company.purpose and company_of(site_of(site).partition(".")[2]) else company
+
+
 def same_owner(site: str, other: str) -> bool:
     """bbci.co.uk belongs to bbc.com, and ebaystatic.com to ebay.com. A longer version of the same name counts too."""
-    one, two, other = company_of(site), company_of(other), other.split("/")[0]
-    if one and two and one.owner == two.owner:
+    one, two, other = owner_of(site), company_of(other), other.split("/")[0]
+    if site_of(site) == site_of(other) or (one and two and one.owner == two.owner):
         return True
     if two and two.purpose:
         return False

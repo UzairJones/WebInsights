@@ -4,7 +4,7 @@ import struct
 import pytest
 
 from webinsights import cache, devtools, leveldb
-from webinsights.companies import PURPOSES, _table, company_of, place_of, purpose_of, same_owner
+from webinsights.companies import PURPOSES, _table, company_of, owner_of, place_of, purpose_of, same_owner
 from webinsights.cookies import KINDS, meaning_of
 from webinsights.machine import FACTS
 from webinsights.risk import PARTS, assess, fingerprinters, followers
@@ -125,6 +125,17 @@ def test_no_encryption_is_at_least_medium():
     assert assess("shop.example", visit(encrypted=False), None).level == "medium"
     refused = assess("shop.example", {"site": "shop.example", "refused": "Its certificate has expired."}, None)
     assert refused.level == "medium" and refused.reasons[0].text == "Its certificate has expired."
+
+
+def test_a_website_under_a_shared_name_is_its_own():
+    """Everyone can have one under github.io, so it isn't GitHub's, and Microsoft is as much a stranger there as anywhere else."""
+    for site in ("me.github.io", "me.blogspot.com", "me.appspot.com", "abc123.cloudfront.net", "me.azureedge.net", "me.s3.amazonaws.com", "me.z13.web.core.windows.net", "me.vercel.app"):
+        assert owner_of(site) is None and assess(site, visit(), None).score == 0
+    assert [owner_of(site).owner for site in ("github.com", "github.io", "bing.com", "grow.withgoogle.com", "google.co.za")] == ["Microsoft", "Microsoft", "Microsoft", "Google", "Google"]
+    assert assess("github.com", visit(), None).reasons[0].title == "It belongs to Microsoft"
+    page = visit(others=[other("clarity.ms"), other("githubassets.com")], cookies=[cookie("_clck", "me.github.io"), cookie("mine", "me.github.io")])
+    assert [(f.name, f.tracks) for f in followers("me.github.io", page, None)] == [("Microsoft Clarity", True), ("GitHub", False)]
+    assert same_owner("me.github.io", "me.github.io") and not same_owner("me.github.io", "you.github.io") and same_owner("github.com", "me.github.io")
 
 
 def test_what_the_browser_keeps_counts_without_a_check():

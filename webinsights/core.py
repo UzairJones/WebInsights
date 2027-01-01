@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from webinsights import browsers, devtools, risk
-from webinsights.companies import PURPOSES, company_of, same_owner
+from webinsights.companies import PURPOSES, owner_of, same_owner
 from webinsights.cookies import KINDS, meaning_of
 from webinsights.machine import FACTS
 from webinsights.sites import host_of, is_local, readable, site_of
@@ -267,7 +267,7 @@ class Core:
             together, last_visit = joined(list(places.values())), merged(visits)
             judged = risk.assess(site, last_visit, together)
             following = [f for f in risk.followers(site, last_visit, together) if f.tracks]
-            asked, company = {look["what"] for look in (last_visit or {}).get("lookups", [])}, company_of(site)
+            asked, company = {look["what"] for look in (last_visit or {}).get("lookups", [])}, owner_of(site)
             found[site] = {
                 "site": site, "name": readable(site), "score": judged.score, "level": judged.level, "checked": judged.checked, "checked_at": visits[0]["started"] if visits else None,
                 "last": max((p["last"] for p in places.values()), default=0), "visited": any(p["visited"] for p in places.values()), "local": is_local(site),
@@ -288,7 +288,7 @@ class Core:
         judged = risk.assess(name, seen, together)
         profiles = {row["key"]: row for row in self.store.profiles()}
         several = {key.split("/")[0] for key in profiles if sum(other.split("/")[0] == key.split("/")[0] for other in profiles) > 1}
-        company = company_of(name)
+        company = owner_of(name)
         return {
             "site": name, "name": readable(name), "local": is_local(name), "owner": company.owner if company else "", "risk": judged.as_dict(), "visited": any(p["visited"] for p in places.values()),
             "last": max((p["last"] for p in places.values()), default=0),
