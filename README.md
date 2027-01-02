@@ -2,16 +2,28 @@
 
 # WebInsights
 
-A Windows app that shows what websites look up about you and your computer, what they keep in your browsers, and how much
+An app for Windows and Android that shows what websites look up about you and your computer or phone, what they keep, and how much
 risk each one is to your privacy.
 
-**[Download](https://github.com/UzairJones/WebInsights/releases/latest)** · **[Website](https://uzairjones.github.io/WebInsights/)**
+**[Download for Windows](https://github.com/UzairJones/WebInsights/releases/latest)** · **[Download for Android](https://github.com/UzairJones/WebInsights/releases?q=android)** · **[Website](https://uzairjones.github.io/WebInsights/)**
 
 ![The page of one website: a high risk, the reasons for it, and what you can do](docs/website.png)
 
 *The website in this picture is made up.*
 
-## Install
+## On Android
+
+You need Android 7 or newer. No Google services are needed, so it also runs on Huawei phones.
+
+![Three pages of the Android app: checking a website, the risk of one website with the reasons, and the companies that can follow you](docs/android.png)
+
+*The websites and companies in these pictures are made up.*
+
+Download the file ending in `.apk` on your phone, open it, and allow your browser to install it. Then type an address, or share a page
+from your browser to WebInsights. **[The guide for Android](docs/android.md)** has each step, also for Huawei phones, and explains what the
+app shows and what it can't: Android doesn't let it see what your own browsers keep. The rest of this page is about Windows.
+
+## Install on Windows
 
 You need Windows 10 or 11 (64-bit). So far it has only been tested on Windows 11.
 
@@ -111,6 +123,8 @@ The tests use made-up websites on your own computer, and browsers with empty pro
 because the app gets its own copy of Python. An installer is made too if [Inno Setup](https://jrsoftware.org/isinfo.php) 6.5.2
 or newer is installed. After changing a version in the `requirements` files, update `packaging\requirements.lock` with the
 command at its top.
+
+The Android app is in the folder `android`, with a [README of its own](android/README.md).
 
 ## Licence
 

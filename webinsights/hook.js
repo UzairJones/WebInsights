@@ -1,5 +1,6 @@
 // Runs in every page and worker before the website's own scripts, and tells WebInsights what those look up.
 // It passes on names, never what is stored or typed. Everything it needs is taken first, because a page can replace any of it.
+// Written without newer things such as ?. because the web view of an older phone runs it too.
 (() => {
   "use strict";
   const send = self["%NAME%"];
@@ -97,7 +98,7 @@
   onCall(of("NavigatorUAData"), "getHighEntropyValues", () => tell("version"));
   for (const name of ["effectiveType", "downlink", "rtt", "type"]) onRead(of("NetworkInformation"), name, () => tell("connection"));
   for (const name of ["width", "height", "availWidth", "availHeight", "colorDepth", "pixelDepth", "isExtended"]) onRead(of("Screen"), name, () => tell("screen"));
-  onCall(page.Intl?.DateTimeFormat?.prototype, "resolvedOptions", () => tell("timezone"));
+  onCall(page.Intl && page.Intl.DateTimeFormat && page.Intl.DateTimeFormat.prototype, "resolvedOptions", () => tell("timezone"));
   onCall(Date.prototype, "getTimezoneOffset", () => tell("timezone"));
   onCall(of("MediaDevices"), "enumerateDevices", () => tell("devices"));
   onCall(of("SpeechSynthesis"), "getVoices", () => tell("voices"));
@@ -152,8 +153,9 @@
 
   // ---------------------------------------------------------------- things a browser asks permission for
 
-  for (const name of ["getCurrentPosition", "watchPosition"]) onCall(of("Geolocation"), name, () => tell("location"));
-  onCall(of("MediaDevices"), "getUserMedia", (_, [wanted]) => { if (wanted?.video) tell("camera"); if (wanted?.audio) tell("microphone"); });
+  const place = page.navigator.geolocation;       // older browsers have no global name for its kind
+  for (const name of ["getCurrentPosition", "watchPosition"]) onCall(of("Geolocation") || (place && Object.getPrototypeOf(place)), name, () => tell("location"));
+  onCall(of("MediaDevices"), "getUserMedia", (_, [wanted]) => { if (wanted && wanted.video) tell("camera"); if (wanted && wanted.audio) tell("microphone"); });
   onCall(of("MediaDevices"), "getDisplayMedia", () => tell("screenshare"));
   onCall(page.Notification, "requestPermission", () => tell("notifications"));
   onCall(of("PushManager"), "subscribe", () => tell("notifications"));
@@ -178,7 +180,7 @@
 
   const LISTENERS = { __proto__: null, keydown: "typing", keyup: "typing", keypress: "typing", input: "typing", beforeinput: "typing",
     mousemove: "mouse", pointermove: "mouse", touchmove: "mouse", devicemotion: "motion", deviceorientation: "motion", deviceorientationabsolute: "motion" };
-  const everywhere = (target) => !target || target === page || target === page.document || target === page.document?.body || target === page.document?.documentElement;
+  const everywhere = (target) => !target || target === page || (page.document && (target === page.document || target === page.document.body || target === page.document.documentElement));
   onCall(of("EventTarget"), "addEventListener", (self, [kind]) => {
     const what = typeof kind === "string" ? LISTENERS[kind] : undefined;
     if (what && everywhere(self)) tell(what);

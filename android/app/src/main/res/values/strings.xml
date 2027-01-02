@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WebInsights</string>
+    <string name="checking">Checking…</string>
+    <string name="opening">Opening…</string>
+    <string name="closing">Closing…</string>
+    <string name="stop">Stop</string>
+    <string name="done">Done</string>
+    <string name="no_downloads">Downloads are off here</string>
+    <string name="share_label">Check with WebInsights</string>
+    <string name="old_web_view">WebInsights needs a newer “Android System WebView”. That is the part of Android that shows websites inside apps.\n\nUpdate “Android System WebView” or “Chrome” in your phone’s app store, and open WebInsights again.</string>
+</resources>
